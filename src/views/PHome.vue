@@ -1,3 +1,7 @@
 <template>
-    <p class="text-red-500">Home page</p>
+  <CAbout />
 </template>
+
+<script setup lang="ts">
+import CAbout from '@/components/sections/CAbout.vue'
+</script>
