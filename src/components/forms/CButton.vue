@@ -1,18 +1,21 @@
-
 <template>
   <button
-    class="custom-button"
-    :class="[
-      `custom-button--${variant}`,
-      `custom-button--${size}`
-    ]"
-    :disabled="disabled"
     type="button"
+    :disabled="disabled"
+    class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] font-semibold text-white transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white disabled:cursor-not-allowed disabled:opacity-50"
+    :class="[
+      variant === 'primary'
+        ? 'bg-[#e83e42] hover:bg-[#ff535a]'
+        : 'bg-[#2d2e3d] hover:bg-[#3a3c50]',
+      size === 'md'
+        ? 'min-h-11 px-5 text-base'
+        : size === 'lg'
+          ? 'min-h-12 px-7 text-lg'
+          : 'min-h-[60px] px-10 text-xl'
+    ]"
   >
     <slot name="prefix" />
-
     {{ text }}
-
     <slot name="suffix" />
   </button>
 </template>
@@ -33,60 +36,3 @@ withDefaults(
   }
 )
 </script>
-
-<style scoped>
-.custom-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 20px;
-  padding: 30px 130px;
-  border: none;
-  border-radius: 9px;
-  color: #ffffff;
-  font-family: Arial, sans-serif;
-  font-size: 20px;
-  font-weight: 600;
-  white-space: nowrap;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-/* Variants */
-.custom-button--primary {
-  background: #f04452;
-}
-
-.custom-button--secondary {
-  background: #292d3e;
-}
-
-/* Sizes */
-.custom-button--md {
-  height: 20px;
-  min-width: 53px;
-  padding: 0 8px;
-  font-size: 7px;
-}
-
-.custom-button--lg {
-  height: 32px;
-  min-width: 80px;
-  padding: 0 12px;
-  font-size: 12px;
-}
-
-.custom-button--xl {
-  height: 40px;
-  min-width: 101px;
-  padding: 0 16px;
-  font-size: 14px;
-}
-
-/* Disabled */
-.custom-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-</style>
